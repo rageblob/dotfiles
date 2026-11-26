@@ -13,6 +13,7 @@ alias fman='compgen -c | fzf | xargs man'
 alias e='exit'
 alias q='exit'
 alias ca='code -a'
+alias rl='source $HOME/.zshrc'
 
 #Eza (better ls)
 alias l='eza'

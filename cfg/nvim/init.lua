@@ -3,6 +3,7 @@
 require('keymap')
 -- require('lazyload')
 require('plugins/ui')
+require('plugins/filetype_specific_handling')
 require('plugins/lsp')
 require('plugins/autocomplete')
 require('plugins/git')

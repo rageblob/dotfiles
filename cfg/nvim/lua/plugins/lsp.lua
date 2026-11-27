@@ -14,9 +14,6 @@ map({
 
 -- SETUP
 
--- Rainbow-brackets
-require('rainbow-delimiters.setup').setup {}
-
 -- Mason
 require('mason').setup({
   ui = {
@@ -145,3 +142,6 @@ vim.api.nvim_create_autocmd("FileType", {
 		end
 	end,
 })
+
+-- Rainbow-brackets
+require('rainbow-delimiters.setup').setup {}

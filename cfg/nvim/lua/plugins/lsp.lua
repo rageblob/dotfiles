@@ -1,12 +1,12 @@
-local map = vim.pack.add
+local plugin = vim.pack.add
 local ft = vim.filetype.add
 
 -- PLUGINS
-map({
-  { src = 'https://github.com/mason-org/mason.nvim' },
-  { src = 'https://github.com/mason-org/mason-lspconfig.nvim' },
+plugin({
+  { src = 'https://github.com/mason-org/mason.nvim' }, -- installs the server executable
+  { src = 'https://github.com/neovim/nvim-lspconfig' }, -- provides Neovim’s configuration for starting that server
+  { src = 'https://github.com/mason-org/mason-lspconfig.nvim' }, -- connects them
   { src = 'https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim' },
-  { src = 'https://github.com/neovim/nvim-lspconfig' },
   { src = 'https://github.com/nvim-treesitter/nvim-treesitter' },
   { src = 'https://github.com/nvim-treesitter/nvim-treesitter-textobjects' },
   { src = 'https://github.com/hiphish/rainbow-delimiters.nvim' },
@@ -25,9 +25,16 @@ require('mason').setup({
 })
 require('mason-lspconfig').setup()
 require('mason-tool-installer').setup {
-  { 'bash-language-server', auto_update = true },
-  { 'gopls', condition = function() return vim.fn.executable('go') == 1 end },
-  'terraformls',
+  ensure_installed = {
+    'bash-language-server',
+    { 'gopls', condition = function() return vim.fn.executable('go') == 1 end },
+    'java-language-server',
+    'jq-lsp',
+    'kotlin-language-server',
+    'terraformls',
+    'yaml-language-server',
+  },
+  auto_update = false,
 }
 
 -- Lspconfig

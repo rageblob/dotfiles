@@ -26,13 +26,13 @@ require('mason').setup({
 require('mason-lspconfig').setup()
 require('mason-tool-installer').setup {
   ensure_installed = {
-    'bash-language-server',
+    { 'bash-language-server', condition = function() return vim.fn.executable('npm') == 1 end },
     { 'gopls', condition = function() return vim.fn.executable('go') == 1 end },
-    'java-language-server',
-    'jq-lsp',
+    { 'java-language-server', condition = function() return vim.fn.executable('mvn') == 1 end },
+    { 'jq-lsp', condition = function() return vim.fn.executable('go') == 1 end },
     'kotlin-language-server',
     'terraformls',
-    'yaml-language-server',
+    { 'yaml-language-server', condition = function() return vim.fn.executable('npm') == 1 end },
   },
   auto_update = false,
 }

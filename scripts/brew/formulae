@@ -4,6 +4,7 @@ awscli
 bash
 bat
 direnv
+eza
 fd
 fzf
 go
@@ -18,7 +19,6 @@ kubelogin
 kubernetes-cli
 kustomize
 lazygit
-lua-language-server
 neovim
 pandoc
 podman
@@ -27,7 +27,7 @@ ripgrep
 sops
 tldr
 tree
-tree-sitter
+tree-sitter-cli
 tmux
 tree
 yazi

@@ -1,18 +1,23 @@
 local plugin = vim.pack.add
 local ft = vim.filetype.add
+local map = vim.keymap.set
 
 -- PLUGINS
 plugin({
   { src = 'https://github.com/mason-org/mason.nvim' }, -- installs the server executable
   { src = 'https://github.com/neovim/nvim-lspconfig' }, -- provides Neovim’s configuration for starting that server
   { src = 'https://github.com/mason-org/mason-lspconfig.nvim' }, -- connects them
-  { src = 'https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim' },
+  { src = 'https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim' }, -- invokes Mason in the background to install language server executables
   { src = 'https://github.com/nvim-treesitter/nvim-treesitter' },
   { src = 'https://github.com/nvim-treesitter/nvim-treesitter-textobjects' },
   { src = 'https://github.com/hiphish/rainbow-delimiters.nvim' },
 })
 
 -- SETUP
+
+-- LSP key mappings
+map({"n", "v"}, "<leader>ld", "<cmd>Telescope diagnostics <cr>", { desc = "Show LSP diagnostics" })
+map("n", "<leader>la", vim.lsp.buf.code_action, { desc = "LSP code action" })
 
 -- Mason
 require('mason').setup({

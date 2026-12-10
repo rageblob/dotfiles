@@ -88,5 +88,3 @@ map('n', '<leader>go', function() require('gitlinker').get_buf_range_url('n', { 
 map('v', '<leader>go', function() require('gitlinker').get_buf_range_url('v', { action_callback = require('gitlinker.actions').open_in_browser }) end, { desc = 'Open current line in Browser' })
 map({'n', 'v'}, '<leader>gr', '<cmd>lua require"gitlinker".get_repo_url({action_callback = require"gitlinker.actions".open_in_browser})<cr>', { desc = "Open repo in Browser" })
 map({'n', 'v'}, '<leader>gy', '<cmd>lua require"gitlinker".get_buf_range_url(\'n\')<cr>', { desc = "Copy current line remote URL" })
--- Additional mappings
-map({"n", "v"}, "<leader>ld", "<cmd>Telescope diagnostics <cr>", { desc = "Show LSP diagnostics" })

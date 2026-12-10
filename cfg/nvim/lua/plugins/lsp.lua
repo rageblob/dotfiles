@@ -16,8 +16,29 @@ plugin({
 -- SETUP
 
 -- LSP key mappings
-map({"n", "v"}, "<leader>ld", "<cmd>Telescope diagnostics <cr>", { desc = "Show LSP diagnostics" })
+local telescope = require("telescope.builtin")
+map({"n", "v"}, "?", vim.diagnostic.open_float, { desc = "Hover current line diagnostics" })
+map({"n", "v"}, "<leader>ld", "<cmd>Telescope diagnostics<cr>", { desc = "List file diagnostics" })
+map("n", "<leader>lf", function()
+  require("telescope.builtin").diagnostics({
+    attach_mappings = function()
+      local actions = require("telescope.actions")
+      actions.select_default:enhance({
+        post = function()
+          vim.schedule(function()
+            vim.lsp.buf.code_action()
+          end)
+        end,
+      })
+      return true
+    end,
+  })
+end, { desc = "Show diagnostics and request code action" })
 map("n", "<leader>la", vim.lsp.buf.code_action, { desc = "LSP code action" })
+map("n", "<leader>lr", vim.lsp.buf.rename, { desc = "Rename symbol" })
+map("n", "<leader>lg", telescope.lsp_definitions, { desc = "Go to definition" })
+map("n", "<leader>ls", telescope.lsp_references, { desc = "Find symbol references" })
+map("n", "<leader>lo", telescope.lsp_document_symbols, { desc = "Find symbols in current file" })
 
 -- Mason
 require('mason').setup({
@@ -35,7 +56,9 @@ require('mason-tool-installer').setup {
     { 'gopls', condition = function() return vim.fn.executable('go') == 1 end },
     { 'java-language-server', condition = function() return vim.fn.executable('mvn') == 1 end },
     { 'jq-lsp', condition = function() return vim.fn.executable('go') == 1 end },
+    { 'json-lsp', condition = function() return vim.fn.executable('npm') == 1 end },
     'kotlin-lsp',
+    'lua-language-server',
     'terraform',
     'terraformls',
     { 'yaml-language-server', condition = function() return vim.fn.executable('npm') == 1 end },
@@ -86,6 +109,10 @@ ft({
     ["helmfile.*%.ya?ml"] = "helm",
   },
 })
+vim.opt.foldmethod = "expr"
+vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+vim.opt.foldlevelstart = 99
+map("n", "<leader>W", "za", { desc = "Toggle fold under cursor" })
 
 -- SELECT keymaps
 local sel = require("nvim-treesitter-textobjects.select")

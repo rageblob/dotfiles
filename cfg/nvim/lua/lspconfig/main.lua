@@ -1,34 +1,62 @@
-local kustomization_schema = "https://www.schemastore.org/kustomization.json"
+-- Language-specific configuration
 
-vim.api.nvim_create_autocmd("FileType", {
-  pattern = { "yaml", "yml" },
-  callback = function(args)
-    local path = vim.api.nvim_buf_get_name(args.buf)
-    local dir = vim.fs.dirname(path)
-    if vim.uv.fs_stat(dir .. "/kustomization.yaml") then
-      for _, client in ipairs(vim.lsp.get_clients({
-        bufnr = args.buf,
-        name = "yamlls",
-      })) do
-        local schemas = client.config.settings.yaml.schemas
-        schemas[kustomization_schema] = { path }
-        client:notify("workspace/didChangeConfiguration", {
-          settings = client.config.settings,
-        })
-      end
-    end
-  end,
-})
-
-vim.lsp.config("yamlls", {
-  settings = {
-    yaml = {
-      schemas = {
-        kubernetes = {
-          "**/*.yaml",
-          "!**/kustomization.yaml",
+-- LUA
+if vim.fn.executable("lua-language-server") == 1 then
+  vim.lsp.config("lua_ls", {
+    settings = {
+      Lua = {
+        runtime = {
+          version = "LuaJIT",
+        },
+        workspace = {
+          library = {
+            vim.env.VIMRUNTIME,
+          },
+          checkThirdParty = false,
         },
       },
     },
-  },
-})
+  })
+end
+
+-- YAML
+if vim.fn.executable("yaml-language-server") == 1 then
+  vim.lsp.config("yamlls", {
+    settings = {
+      yaml = {
+        -- SCHEMA LIST: https://www.schemastore.org/#schemalist
+        -- GLOB PATTERN SYNTAX: https://code.visualstudio.com/docs/editor/glob-patterns#_glob-pattern-syntax
+        schemas = {
+          -- https://github.com/redhat-developer/yaml-language-server#kubernetes-schemas
+          kubernetes = {
+            "**/Deployment/helm/**/*.yaml",
+            "**/Deployment/helm/**/*.yml",
+            "!**/kustomization.yaml",
+            "!**/Kustomization.yaml",
+          },
+          -- Kustomize
+          ["https://www.schemastore.org/kustomization.json"] = {
+            "**/kustomization.yaml",
+            "**/kustomization.yml",
+            "**/Kustomization.yaml",
+            "**/Kustomization.yml",
+          },
+          -- Helm
+          ["https://www.schemastore.org/chart.json"] = {
+            "**/helm/**Chart.yaml",
+            "**/helm/**Chart.yml",
+          },
+          -- Ansible
+          ["https://raw.githubusercontent.com/ansible/ansible-lint/main/src/ansiblelint/schemas/ansible.json#/$defs/tasks"] = {
+            "**/ansible/**/tasks/**/*.yaml",
+            "**/ansible/**/tasks/**/*.yml",
+          },
+          ["https://raw.githubusercontent.com/ansible/ansible-lint/main/src/ansiblelint/schemas/vars.json"] = {
+            "**/ansible/**/defaults/**/*.yaml",
+            "**/ansible/**/defaults/**/*.yml",
+          },
+        },
+      },
+    },
+  })
+end

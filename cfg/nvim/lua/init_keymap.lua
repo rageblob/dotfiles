@@ -1,4 +1,4 @@
--- only GLOBAL keymaps go here.
+-- Only GLOBAL keymaps go here.
 -- Plugin-specific mappings are defined after loading each plugin.
 
 -- First make Space the <leader>

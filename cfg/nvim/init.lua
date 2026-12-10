@@ -1,6 +1,6 @@
 -- load custom config files inside `lua/`
 -- DO NOT CHANGE THE ORDER HERE
-require('keymap')
+require('init_keymap')
 -- require('lazyload')
 require('plugins/ui')
 require('plugins/filetype_specific_handling')
